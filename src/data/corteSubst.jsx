@@ -1877,7 +1877,7 @@ const corteSubst_SN = [
     mes: 10,
     loja: '685-SN-CRUZ',
     bandeira: 'SN',
-    pedidos: 501,
+    pedidos: 500,
     corteEfetivo: 97,
     substituidos: 124,
   },
