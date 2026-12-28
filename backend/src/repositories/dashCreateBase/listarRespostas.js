@@ -11,7 +11,8 @@ export async function listarRespostas(tableName) {
         SELECT COALESCE(
             JSONB_AGG(
                 JSONB_BUILD_OBJECT(
-                    'orderid', t.orderid, 'name',
+                    'orderid', t.orderid,
+                    'name',
                     (
                         SELECT STRING_AGG(
                             CASE
@@ -101,8 +102,10 @@ export async function listarRespostas(tableName) {
                 AND j.key <> 'det_justif'
                 AND NULLIF(TRIM(j.value #>> '{}'), '') IS NOT NULL
             ) AS campo
-        ) AS micros ON TRUE;
+        ) AS micros ON TRUE
 
+        WHERE t.date >= CURRENT_DATE - INTERVAL '12 months'
+          AND t.date < CURRENT_DATE + INTERVAL '1 day';
     `;
 
   const resultado = await pool.query(sql);
